@@ -1,0 +1,560 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A84C;--gold2:#E8D5A3;--dark:#1A1410;--dark2:#2A1F18;--dark3:#221810;--cream:#F5EFE0;--cream2:#DDD0B8;--muted:#8A7660;--wa:#25D366;--border:rgba(201,168,76,0.22)}
+body{font-family:'Jost',sans-serif;background:var(--dark);color:var(--cream)}
+/* NAV */
+.jnav{display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:58px;background:rgba(22,16,12,0.98);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
+.jlogo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;letter-spacing:5px;color:var(--gold);text-transform:uppercase;cursor:pointer;user-select:none}
+.jnav-links{display:flex;gap:30px;list-style:none}
+.jnav-links a{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--cream2);cursor:pointer;text-decoration:none;transition:color .25s;padding-bottom:2px;border-bottom:1px solid transparent}
+.jnav-links a:hover,.jnav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+.jnav-btn{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:transparent;border:1px solid var(--gold);padding:9px 20px;cursor:pointer;transition:all .25s}
+.jnav-btn:hover{background:var(--gold);color:var(--dark)}
+/* PAGES */
+.jpage{display:none}.jpage.active{display:block}
+/* HERO — pure CSS no broken image */
+.jhero{position:relative;min-height:540px;display:flex;align-items:center;justify-content:center;background:var(--dark3);overflow:hidden}
+.jhero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.10) 0%, transparent 70%),
+  repeating-linear-gradient(0deg, rgba(201,168,76,0.035) 0px, transparent 1px, transparent 64px),
+  repeating-linear-gradient(90deg, rgba(201,168,76,0.035) 0px, transparent 1px, transparent 64px);
+}
+.jhero-ornament{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:420px;height:420px;border:1px solid rgba(201,168,76,0.08);border-radius:50%;pointer-events:none}
+.jhero-ornament2{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;border:1px solid rgba(201,168,76,0.05);pointer-events:none}
+.jhero-content{position:relative;z-index:2;text-align:center;padding:60px 24px}
+.jhero-eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
+.jhero-line{width:40px;height:1px;background:var(--gold);opacity:.5}
+.jhero-eyebrow-txt{font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.jhero-h1{font-family:'Cormorant Garamond',serif;font-size:68px;font-weight:300;line-height:1.05;color:var(--cream);margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.jhero-h1 em{font-style:italic;color:var(--gold);font-weight:300}
+.jhero-addr{font-family:'Jost',sans-serif;font-size:11px;font-weight:400;letter-spacing:2.5px;text-transform:uppercase;color:rgba(245,239,224,.6);margin-bottom:8px}
+.jhero-rank{font-family:'Jost',sans-serif;font-size:12px;font-weight:400;color:var(--gold2);letter-spacing:.5px;margin-bottom:30px}
+.jhero-div{width:56px;height:1px;background:var(--gold);margin:0 auto 30px;opacity:.7}
+.jhero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.jbtn-solid{font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;background:var(--gold);color:var(--dark);border:none;padding:13px 32px;cursor:pointer;transition:background .25s}
+.jbtn-solid:hover{background:var(--gold2)}
+.jbtn-ghost{font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:3px;text-transform:uppercase;background:transparent;color:var(--cream);border:1px solid rgba(245,239,224,.35);padding:13px 32px;cursor:pointer;transition:all .25s}
+.jbtn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+/* STATS BAR */
+.jstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.jstat{padding:22px 12px;text-align:center;border-right:1px solid var(--border)}
+.jstat:last-child{border-right:none}
+.jstat-n{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--gold);display:block;line-height:1}
+.jstat-l{font-family:'Jost',sans-serif;font-size:9px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px;display:block}
+/* ABOUT */
+.jabout{display:grid;grid-template-columns:1fr 1fr}
+.jabout-visual{background:var(--dark2);display:flex;align-items:center;justify-content:center;min-height:360px;padding:40px;position:relative;overflow:hidden}
+.jabout-visual::before{content:'';position:absolute;inset:16px;border:1px solid rgba(201,168,76,0.12)}
+.jabout-vis-inner{position:relative;z-index:1;text-align:center}
+.jabout-vis-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold);letter-spacing:3px;text-transform:uppercase;line-height:1.6}
+.jabout-vis-title em{display:block;font-style:italic;font-size:20px;color:var(--cream2);letter-spacing:1px}
+.jabout-vis-sub{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.jabout-txt{padding:52px 44px;display:flex;flex-direction:column;justify-content:center;background:var(--dark)}
+.jsec-tag{font-family:'Jost',sans-serif;font-size:9px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block}
+.jabout-h{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;line-height:1.4;color:var(--cream);margin-bottom:14px}
+.jabout-p{font-family:'Jost',sans-serif;font-size:13px;font-weight:300;line-height:1.95;color:var(--muted);margin-bottom:20px}
+.jpoint{display:flex;align-items:start;gap:10px;margin-bottom:10px}
+.jdot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:5px}
+.jpoint span{font-family:'Jost',sans-serif;font-size:12px;font-weight:300;color:var(--cream2);line-height:1.6}
+/* HIGHLIGHTS */
+.jexp{padding:60px 36px;background:var(--dark2);text-align:center}
+.jsec-h{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--cream);line-height:1}
+.jsec-h em{font-style:italic;color:var(--gold)}
+.jsec-line{width:40px;height:1px;background:var(--gold);margin:14px auto 36px;opacity:.7}
+.jexp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:36px}
+.jexp-card{background:var(--dark2);padding:32px 24px;text-align:center;transition:background .3s;cursor:default}
+.jexp-card:hover{background:rgba(201,168,76,0.05)}
+.jexp-ico{width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.jexp-ico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.3}
+.jexp-h{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--cream);margin-bottom:8px}
+.jexp-p{font-family:'Jost',sans-serif;font-size:12px;font-weight:300;color:var(--muted);line-height:1.75}
+/* REVIEWS */
+.jreviews{padding:60px 36px;background:var(--dark3)}
+.jrev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.jrev-card{border:1px solid var(--border);padding:22px 20px;background:rgba(255,255,255,0.018)}
+.jrev-stars{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+.jrev-txt{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;font-style:italic;color:var(--cream2);line-height:1.75;margin-bottom:14px}
+.jrev-author{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;color:var(--cream);letter-spacing:1px}
+.jrev-src{font-family:'Jost',sans-serif;font-size:10px;color:var(--muted);margin-top:3px}
+/* MENU PAGE */
+.jmenu-page{padding:52px 36px;background:var(--dark2)}
+.jmenu-hdr{text-align:center;margin-bottom:36px}
+.jmenu-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin-bottom:32px;border:1px solid var(--border);width:fit-content;margin-left:auto;margin-right:auto}
+.jmtab{font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;background:transparent;color:var(--muted);border:none;border-right:1px solid var(--border);cursor:pointer;transition:all .25s}
+.jmtab:last-child{border-right:none}
+.jmtab.active{background:rgba(201,168,76,0.1);color:var(--gold)}
+.jmenu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
+.jmitem{background:var(--dark2);padding:20px 24px;display:flex;justify-content:space-between;align-items:start;gap:14px;transition:background .2s}
+.jmitem:hover{background:rgba(201,168,76,0.04)}
+.jm-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--cream);margin-bottom:4px}
+.jm-desc{font-family:'Jost',sans-serif;font-size:11px;font-weight:300;color:var(--muted);line-height:1.55}
+.jm-price{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--gold);white-space:nowrap;padding-top:2px}
+.jmenu-note{text-align:center;margin-top:20px;font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1px}
+/* GALLERY */
+.jgal-page{padding:52px 36px;background:var(--dark3)}
+.jgal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
+.jgal-item{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:var(--dark2)}
+.jgal-item.wide{grid-column:span 2}
+.jgal-img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+.jgal-item:hover .jgal-img{transform:scale(1.06)}
+.jgal-ov{position:absolute;inset:0;background:rgba(26,20,16,.5);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center}
+.jgal-item:hover .jgal-ov{opacity:1}
+.jgal-ov-txt{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;border:1px solid var(--gold);padding:7px 16px}
+/* CSS placeholder tiles */
+.jgal-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--dark2);border:1px solid var(--border)}
+.jgal-placeholder svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1;opacity:.6}
+.jgal-placeholder-lbl{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+/* LIGHTBOX */
+#jlb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px}
+#jlb-img{max-width:88%;max-height:72vh;object-fit:contain;border:1px solid rgba(201,168,76,.25);display:block}
+#jlb-cap{font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1px;text-align:center}
+.jlb-close{font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:9px 24px;cursor:pointer;transition:all .25s}
+.jlb-close:hover{background:var(--gold);color:var(--dark)}
+/* RESERVATION */
+.jres-page{padding:52px 36px;background:var(--dark2)}
+.jres-inner{max-width:520px;margin:0 auto}
+.jfield{width:100%;background:rgba(255,255,255,.035);border:1px solid rgba(201,168,76,.22);color:var(--cream);padding:12px 15px;font-family:'Jost',sans-serif;font-size:12px;font-weight:300;outline:none;transition:border-color .25s;margin-bottom:10px}
+.jfield:focus{border-color:var(--gold)}
+.jfield::placeholder{color:var(--muted)}
+select.jfield option{background:var(--dark2);color:var(--cream)}
+textarea.jfield{resize:vertical;min-height:72px;margin-bottom:10px}
+.jform-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jform-row .jfield{margin-bottom:0}
+.jform-row-wrap{margin-bottom:10px}
+.jsubmit{width:100%;background:var(--gold);color:var(--dark);padding:14px;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;transition:background .25s;margin-top:4px}
+.jsubmit:hover{background:var(--gold2)}
+.jor{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);font-size:11px;font-family:'Jost',sans-serif;letter-spacing:1px}
+.jor::before,.jor::after{content:'';flex:1;height:1px;background:var(--border)}
+.jwa{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.28);color:var(--wa);padding:12px;font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .25s}
+.jwa:hover{background:rgba(37,211,102,.14)}
+.jwa svg{width:16px;height:16px;flex-shrink:0}
+/* CONTACT */
+.jcontact-page{padding:52px 36px;background:var(--dark)}
+.jcontact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.jcard{border:1px solid var(--border);padding:26px}
+.jcard-ttl{font-family:'Jost',sans-serif;font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.jcard-info{font-family:'Jost',sans-serif;font-size:12px;font-weight:300;color:var(--cream2);line-height:2.2}
+.jcard-info a{color:var(--gold);text-decoration:none}
+.jhours{width:100%;font-family:'Jost',sans-serif;font-size:12px;border-collapse:collapse}
+.jhours td{padding:5px 0;color:var(--muted);font-weight:300}
+.jhours td:last-child{text-align:right;color:var(--cream2)}
+.jmap-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:transparent;border:1px solid var(--border);color:var(--cream2);padding:12px;font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:12px}
+.jmap-btn:hover{border-color:var(--gold);color:var(--gold)}
+.jbadge{border:1px solid var(--border);padding:16px;text-align:center;margin-top:16px}
+.jbadge-n{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--gold)}
+.jbadge-l{font-family:'Jost',sans-serif;font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+/* TOAST */
+#jtoast{position:fixed;bottom:22px;right:22px;background:var(--gold);color:var(--dark);padding:11px 20px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.5px;z-index:1000;opacity:0;transform:translateY(8px);transition:all .35s;pointer-events:none;max-width:280px}
+#jtoast.show{opacity:1;transform:translateY(0)}
+/* FOOTER */
+jfooter{display:block;padding:32px 36px;border-top:1px solid var(--border);background:var(--dark3)}
+.jfooter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.jfooter-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.jfooter-ttl{font-family:'Jost',sans-serif;font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.jfooter-info{font-family:'Jost',sans-serif;font-size:12px;font-weight:300;color:var(--muted);line-height:2.1}
+.jfooter-info a{color:var(--cream2);text-decoration:none}
+.jfooter-bottom{border-top:1px solid rgba(201,168,76,.1);padding:14px 36px;text-align:center;font-family:'Jost',sans-serif;font-size:10px;font-weight:300;color:var(--muted);letter-spacing:1px}
+</style>
+
+<div id="jsite">
+<nav class="jnav">
+  <div class="jlogo" onclick="jPage('home')">Jannal</div>
+  <ul class="jnav-links">
+    <li><a id="jnav-home" class="active" onclick="jPage('home')">Home</a></li>
+    <li><a id="jnav-menu" onclick="jPage('menu')">Menu</a></li>
+    <li><a id="jnav-gallery" onclick="jPage('gallery')">Gallery</a></li>
+    <li><a id="jnav-contact" onclick="jPage('contact')">Contact</a></li>
+  </ul>
+  <button class="jnav-btn" onclick="jPage('reservation')">Reserve a Table</button>
+</nav>
+<div id="jtoast"></div>
+<div id="jlb">
+  <img id="jlb-img" src="" alt="" />
+  <div id="jlb-cap"></div>
+  <button class="jlb-close" onclick="document.getElementById('jlb').style.display='none'">Close</button>
+</div>
+
+<!-- HOME -->
+<div class="jpage active" id="jpage-home">
+  <section class="jhero">
+    <div class="jhero-bg"></div>
+    <div class="jhero-ornament"></div>
+    <div class="jhero-ornament2"></div>
+    <div class="jhero-content">
+      <div class="jhero-eyebrow">
+        <span class="jhero-line"></span>
+        <span class="jhero-eyebrow-txt">Rooftop Open Sky &nbsp;·&nbsp; Live Kitchen &nbsp;·&nbsp; Pool Side</span>
+        <span class="jhero-line"></span>
+      </div>
+      <h1 class="jhero-h1">Dine Above<br><em>the City</em></h1>
+      <p class="jhero-addr">Hotel Radha Prasad &nbsp;·&nbsp; 5th Floor &nbsp;·&nbsp; Brough Road, Erode</p>
+      <p class="jhero-rank">#5 of 971 Restaurants in Erode &nbsp;·&nbsp; 438 Reviews &nbsp;·&nbsp; 4.0 ★</p>
+      <div class="jhero-div"></div>
+      <div class="jhero-btns">
+        <button class="jbtn-solid" onclick="jPage('reservation')">Reserve a Table</button>
+        <button class="jbtn-ghost" onclick="jPage('menu')">Explore Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="jstats">
+    <div class="jstat"><span class="jstat-n">#5</span><span class="jstat-l">of 971 in Erode</span></div>
+    <div class="jstat"><span class="jstat-n">438</span><span class="jstat-l">Guest Reviews</span></div>
+    <div class="jstat"><span class="jstat-n">5th fl</span><span class="jstat-l">Rooftop Pool Side</span></div>
+    <div class="jstat"><span class="jstat-n">7:30</span><span class="jstat-l">Open · AM to 11 PM</span></div>
+  </div>
+
+  <div class="jabout">
+    <div class="jabout-visual">
+      <div class="jabout-vis-inner">
+        <div class="jabout-vis-title">Jannal<em>Erode's Finest</em>Rooftop</div>
+        <div class="jabout-vis-sub">Est. · Hotel Radha Prasad · 5th Floor</div>
+      </div>
+    </div>
+    <div class="jabout-txt">
+      <span class="jsec-tag">About Jannal</span>
+      <h2 class="jabout-h">Rooftop Open Sky Restaurant<br>with a Live Kitchen</h2>
+      <p class="jabout-p">Located on the 5th floor of Hotel Radha Prasad in the heart of Erode, Jannal is the city's finest rooftop dining experience — right beside the swimming pool with a live open kitchen. We serve Indian, Kongu-style, Chinese, Tandoori and Continental dishes. Perfect for birthday parties, anniversaries, candlelight dinners and family gatherings.</p>
+      <div class="jpoint"><span class="jdot"></span><span>Kongu-style · North Indian · Chinese · Tandoori · Continental</span></div>
+      <div class="jpoint"><span class="jdot"></span><span>Must-try: Fish Chilli, Chettinad Chicken, White Sauce Pasta, Chicken 65</span></div>
+      <div class="jpoint"><span class="jdot"></span><span>Cocktails, soft drinks &amp; wines available</span></div>
+      <div class="jpoint"><span class="jdot"></span><span>Price range: ₹920 – ₹2,300 per person · Free parking</span></div>
+    </div>
+  </div>
+
+  <section class="jexp">
+    <span class="jsec-tag">Dining Highlights</span>
+    <h2 class="jsec-h">An <em>Unforgettable</em> Experience</h2>
+    <div class="jsec-line"></div>
+    <div class="jexp-grid">
+      <div class="jexp-card">
+        <div class="jexp-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="jexp-h">Pool Side Dining</div>
+        <div class="jexp-p">Dine right beside the rooftop swimming pool — a unique experience found nowhere else in Erode</div>
+      </div>
+      <div class="jexp-card">
+        <div class="jexp-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="jexp-h">Private Celebrations</div>
+        <div class="jexp-p">Birthdays, anniversaries &amp; candlelight dinners — specially arranged by our team</div>
+      </div>
+      <div class="jexp-card">
+        <div class="jexp-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="jexp-h">Live Kitchen</div>
+        <div class="jexp-p">Watch your food prepared fresh at our open live kitchen — BBQ, Tandoori and more</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jreviews">
+    <div style="text-align:center">
+      <span class="jsec-tag">What Guests Say</span>
+      <h2 class="jsec-h">Guest <em>Reviews</em></h2>
+      <div class="jsec-line"></div>
+    </div>
+    <div class="jrev-grid">
+      <div class="jrev-card"><div class="jrev-stars">★★★★★</div><div class="jrev-txt">"Best service in Erode. Ambiance, decoration, food — everything was excellent for our anniversary celebration."</div><div class="jrev-author">Krish S.</div><div class="jrev-src">Google Reviews</div></div>
+      <div class="jrev-card"><div class="jrev-stars">★★★★★</div><div class="jrev-txt">"Had a fabulous candlelight dinner. Chef Manikandan took care of everything perfectly. The cake quality was 100%."</div><div class="jrev-author">Gomathi K.</div><div class="jrev-src">Google Reviews</div></div>
+      <div class="jrev-card"><div class="jrev-stars">★★★★☆</div><div class="jrev-txt">"Warm lighting, cozy seating, soft classical music — perfect for a romantic dinner or family gathering."</div><div class="jrev-author">Ranjith V.</div><div class="jrev-src">Google Reviews · 78 reviews</div></div>
+      <div class="jrev-card"><div class="jrev-stars">★★★★★</div><div class="jrev-txt">"Celebrated my kid's birthday here. Staffs were very humble. Waiter Shanmugam served our group to perfection."</div><div class="jrev-author">Kautham</div><div class="jrev-src">Google Reviews</div></div>
+      <div class="jrev-card"><div class="jrev-stars">★★★★☆</div><div class="jrev-txt">"Wonderful hospitality and wonderful food taste. Good ambiance. Must try restaurant in Erode."</div><div class="jrev-author">Prince A.</div><div class="jrev-src">Google Reviews</div></div>
+      <div class="jrev-card"><div class="jrev-stars">★★★★★</div><div class="jrev-txt">"Big fans of the white sauce pasta here. Thanks to Mr. Ramki and the chef for the extra special sauce. Yummy!"</div><div class="jrev-author">Verified Diner</div><div class="jrev-src">Restaurant Guru</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- MENU -->
+<div class="jpage" id="jpage-menu">
+  <div class="jmenu-page">
+    <div class="jmenu-hdr">
+      <span class="jsec-tag">Culinary Selections</span>
+      <h2 class="jsec-h">Our <em>Menu</em></h2>
+      <div class="jsec-line"></div>
+      <p style="font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1px">Kongu-style · North Indian · Chinese · Tandoori · Continental · BBQ</p>
+    </div>
+    <div class="jmenu-tabs">
+      <button class="jmtab active" onclick="jMenuSwitch(this,'breakfast')">Breakfast</button>
+      <button class="jmtab" onclick="jMenuSwitch(this,'south')">South Indian</button>
+      <button class="jmtab" onclick="jMenuSwitch(this,'north')">North Indian</button>
+      <button class="jmtab" onclick="jMenuSwitch(this,'chinese')">Chinese</button>
+      <button class="jmtab" onclick="jMenuSwitch(this,'tandoori')">Tandoori &amp; BBQ</button>
+      <button class="jmtab" onclick="jMenuSwitch(this,'drinks')">Drinks</button>
+    </div>
+    <div class="jmenu-grid" id="jmenu-grid"></div>
+    <p class="jmenu-note">Price range per person: ₹920 – ₹2,300 · GST applicable · Menu subject to availability</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="jpage" id="jpage-gallery">
+  <div class="jgal-page">
+    <div style="text-align:center">
+      <span class="jsec-tag">Visual Tour</span>
+      <h2 class="jsec-h">Photo <em>Gallery</em></h2>
+      <div class="jsec-line"></div>
+      <p style="font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1px">128 photos from guests · Source: Google &amp; Restaurant Guru</p>
+    </div>
+    <div class="jgal-grid" id="jgal-grid"></div>
+    <p style="text-align:center;margin-top:20px;font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1px">Click any photo to enlarge · More photos available on Google Maps</p>
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<div class="jpage" id="jpage-reservation">
+  <div class="jres-page">
+    <div style="text-align:center;margin-bottom:36px">
+      <span class="jsec-tag">Reservations</span>
+      <h2 class="jsec-h">Reserve Your <em>Table</em></h2>
+      <div class="jsec-line"></div>
+      <p style="font-family:'Jost',sans-serif;font-size:12px;color:var(--muted);letter-spacing:1px">Book in advance for a guaranteed rooftop experience</p>
+    </div>
+    <div class="jres-inner">
+      <div class="jform-row jform-row-wrap">
+        <input class="jfield" id="r-name" type="text" placeholder="Your Full Name" />
+        <input class="jfield" id="r-phone" type="tel" placeholder="Mobile Number" />
+      </div>
+      <div class="jform-row jform-row-wrap">
+        <input class="jfield" id="r-date" type="date" />
+        <select class="jfield" id="r-time">
+          <option value="">Select Time Slot</option>
+          <option>7:30 AM – Breakfast</option>
+          <option>12:00 PM – Lunch</option>
+          <option>7:00 PM – Dinner</option>
+          <option>8:30 PM – Late Dinner</option>
+        </select>
+      </div>
+      <div class="jform-row jform-row-wrap">
+        <select class="jfield" id="r-guests">
+          <option value="">No. of Guests</option>
+          <option>1–2 Guests</option>
+          <option>3–4 Guests</option>
+          <option>5–8 Guests</option>
+          <option>Large Party (9+)</option>
+        </select>
+        <select class="jfield" id="r-occasion">
+          <option value="">Occasion (Optional)</option>
+          <option>Birthday Celebration</option>
+          <option>Anniversary</option>
+          <option>Candle Light Dinner</option>
+          <option>Business Lunch</option>
+          <option>Family Gathering</option>
+        </select>
+      </div>
+      <textarea class="jfield" id="r-notes" placeholder="Special requests, dietary needs, decoration requirements..."></textarea>
+      <button class="jsubmit" onclick="jSubmit()">Confirm Reservation</button>
+      <div class="jor">or contact us directly</div>
+      <button class="jwa" onclick="jWA()">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp &nbsp;·&nbsp; +91 97885 28000
+      </button>
+      <p style="text-align:center;margin-top:14px;font-family:'Jost',sans-serif;font-size:11px;color:var(--muted)">Direct call: <a href="tel:+919788528000" style="color:var(--gold)">+91 97885 28000</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="jpage" id="jpage-contact">
+  <div class="jcontact-page">
+    <div style="text-align:center">
+      <span class="jsec-tag">Find Us</span>
+      <h2 class="jsec-h">Location &amp; <em>Hours</em></h2>
+      <div class="jsec-line"></div>
+    </div>
+    <div class="jcontact-grid">
+      <div>
+        <div class="jcard">
+          <div class="jcard-ttl">Address &amp; Contact</div>
+          <div class="jcard-info">
+            <strong style="color:var(--cream);font-weight:500">Jannal Restaurant</strong><br>
+            Hotel Radha Prasad, 5th Floor<br>
+            #344, Brough Road<br>
+            Near Telephone Bhavan, Erode Fort<br>
+            Erode, Tamil Nadu – 638001<br><br>
+            <a href="tel:+919788528000">+91 97885 28000</a><br>
+            1.8 km from Erode Junction Railway Station<br>
+            1.6 km from Erode Bus Stand
+          </div>
+        </div>
+        <div class="jbadge">
+          <div class="jbadge-n">#5 of 971 Restaurants in Erode</div>
+          <div class="jbadge-l">TripAdvisor &amp; Restaurant Guru · 438+ verified reviews</div>
+        </div>
+      </div>
+      <div>
+        <div class="jcard">
+          <div class="jcard-ttl">Opening Hours</div>
+          <table class="jhours">
+            <tr><td>Monday</td><td>7:30 AM – 11:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>7:30 AM – 11:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>7:30 AM – 11:00 PM</td></tr>
+            <tr><td>Thursday</td><td>7:30 AM – 11:00 PM</td></tr>
+            <tr><td>Friday</td><td>7:30 AM – 11:00 PM</td></tr>
+            <tr><td>Saturday</td><td>7:30 AM – 11:00 PM</td></tr>
+            <tr><td>Sunday</td><td>7:30 AM – 11:00 PM</td></tr>
+          </table>
+          <div style="margin-top:14px;font-family:'Jost',sans-serif;font-size:11px;font-weight:300;color:var(--muted);line-height:1.9">
+            Free parking available · Pool side seating<br>
+            Banquet hall for events · Bar on premises<br>
+            Live kitchen · Air conditioned dining hall
+          </div>
+        </div>
+        <button class="jsubmit" style="margin-top:14px" onclick="jPage('reservation')">Reserve a Table</button>
+        <button class="jmap-btn" onclick="window.open('https://maps.google.com/?cid=14121867780978233570','_blank')">
+          <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          View on Google Maps
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<jfooter>
+  <div class="jfooter-grid">
+    <div>
+      <div class="jfooter-logo">Jannal</div>
+      <div style="font-family:'Jost',sans-serif;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:10px">Rooftop Open Sky · Pool Side · Live Kitchen</div>
+      <div class="jfooter-info">#5 of 971 Restaurants in Erode<br>438+ verified guest reviews</div>
+    </div>
+    <div>
+      <div class="jfooter-ttl">Address</div>
+      <div class="jfooter-info">Hotel Radha Prasad, 5th Floor<br>#344, Brough Road<br>Erode Fort – 638001</div>
+    </div>
+    <div>
+      <div class="jfooter-ttl">Hours &amp; Phone</div>
+      <div class="jfooter-info">Daily: 7:30 AM – 11:00 PM<br><a href="tel:+919788528000" style="color:var(--gold)">+91 97885 28000</a><br>Free parking · Pool side dining</div>
+    </div>
+  </div>
+</jfooter>
+<div class="jfooter-bottom">© 2025 Jannal Restaurant · Hotel Radha Prasad · Erode, Tamil Nadu</div>
+</div>
+
+<script>
+const jMenus={
+  breakfast:[
+    {n:'Mini Breakfast',d:'Idli, vada, sambar & chutney — classic morning start',p:'₹99'},
+    {n:'Masala Dosa',d:'Crisp rice crepe with spiced potato filling & coconut chutney',p:'₹80'},
+    {n:'Pongal',d:'Rice and moong dal with ghee, pepper and cashews',p:'₹70'},
+    {n:'Poori Kurma',d:'Fluffy wheat poori served with spiced vegetable kurma',p:'₹90'},
+    {n:'Veg Meals',d:'Full South Indian thali with rice, sambar, rasam & sides',p:'₹130'},
+    {n:'Filter Coffee',d:'Freshly brewed premium Coorg blend, served hot',p:'₹40'},
+  ],
+  south:[
+    {n:'Chettinad Chicken Gravy',d:'Aromatic Chettinad spice blend — a must-try signature dish',p:'₹220'},
+    {n:'Fish Chilli',d:'Crispy fried fish tossed in tangy chilli sauce — highly recommended',p:'₹280'},
+    {n:'Chicken 65',d:'Deep fried spiced chicken — one of Jannal\'s most ordered dishes',p:'₹190'},
+    {n:'Prawn Masala',d:'Fresh prawns cooked in rich Kongu-style masala gravy',p:'₹320'},
+    {n:'Mutton Kola Urundai',d:'Minced mutton balls with aromatic spices, deep fried golden',p:'₹260'},
+    {n:'Fish Fry',d:'Fresh fish marinated in spices and shallow fried to perfection',p:'₹240'},
+  ],
+  north:[
+    {n:'White Sauce Pasta',d:'Fan favourite at Jannal — creamy white sauce with vegetables',p:'₹180'},
+    {n:'Paneer Butter Masala',d:'Cottage cheese in rich tomato cream gravy with naan',p:'₹170'},
+    {n:'Chicken Tikka',d:'Tandoor marinated chicken, served with mint chutney',p:'₹250'},
+    {n:'Dal Makhani',d:'Slow cooked black lentils in butter and cream sauce',p:'₹150'},
+    {n:'Butter Naan',d:'Soft oven-baked bread brushed with butter, served warm',p:'₹60'},
+    {n:'Tandoori Roti',d:'Whole wheat roti baked in the live tandoor oven',p:'₹45'},
+  ],
+  chinese:[
+    {n:'Veg Fried Rice',d:'Wok tossed rice with mixed vegetables and soy sauce',p:'₹130'},
+    {n:'Chicken Manchurian',d:'Crispy chicken in tangy Manchurian gravy',p:'₹180'},
+    {n:'Schezwan Noodles',d:'Spicy noodles tossed with vegetables in Schezwan sauce',p:'₹150'},
+    {n:'Crispy Honey Chicken',d:'Golden fried chicken glazed with honey chilli sauce',p:'₹200'},
+    {n:'Spring Rolls',d:'Crispy rolls filled with vegetables and glass noodles',p:'₹120'},
+    {n:'Hakka Noodles',d:'Stir fried noodles with fresh vegetables, mildly spiced',p:'₹130'},
+  ],
+  tandoori:[
+    {n:'Chicken Tikka',d:'Boneless chicken marinated in yogurt and spices, char-grilled',p:'₹250'},
+    {n:'Mutton Seekh Kebab',d:'Minced mutton rolled on skewers, cooked in live tandoor',p:'₹300'},
+    {n:'BBQ Chicken',d:'Whole BBQ chicken with smoky marinade — prepared live at kitchen',p:'₹480'},
+    {n:'Paneer Tikka',d:'Marinated cottage cheese cubes grilled in the tandoor',p:'₹200'},
+    {n:'Fish Tikka',d:'Fresh fish marinated and grilled in the open live kitchen',p:'₹280'},
+    {n:'Mixed Grill Platter',d:'Assortment of tandoori items — ideal for sharing',p:'₹550'},
+  ],
+  drinks:[
+    {n:'Filter Coffee',d:'Premium Coorg blend brewed fresh, South Indian style',p:'₹40'},
+    {n:'Fresh Lime Soda',d:'Chilled lime soda — sweet, salted or masala',p:'₹60'},
+    {n:'Mango Lassi',d:'Thick chilled yogurt blended with fresh Alphonso mango',p:'₹80'},
+    {n:'Soft Drinks',d:'Pepsi, 7UP, Sprite, Maaza — chilled and served with ice',p:'₹50'},
+    {n:'Cocktails',d:'Seasonal cocktail menu — ask your server for today\'s specials',p:'₹350+'},
+    {n:'Wines',d:'Selected Indian and imported wines by the glass or bottle',p:'₹400+'},
+  ]
+};
+
+const jGallery=[
+  {src:'https://img02.restaurantguru.com/c101-Jannal-Restaurant-facade.jpg',cap:'Exterior — Jannal Restaurant, Hotel Radha Prasad',label:'Exterior',wide:true},
+  {src:'https://img02.restaurantguru.com/c94c-Jannal-Restaurant-interior-1.jpg',cap:'Interior dining area',label:'Dining Area',wide:false},
+  {src:'https://img02.restaurantguru.com/ccae-Jannal-Restaurant-Erode-meals-1.jpg',cap:'Signature meals at Jannal',label:'Signature Meals',wide:false},
+  {src:'https://img02.restaurantguru.com/ca91-Jannal-Restaurant-dishes.jpg',cap:'Dishes — Fish Chilli, Chettinad Chicken',label:'Our Dishes',wide:true},
+  {src:null,cap:'Rooftop pool side',label:'Pool Side View',wide:false},
+  {src:null,cap:'Candle light dinner setup',label:'Candle Light',wide:false},
+];
+
+function jBuildGallery(){
+  const g=document.getElementById('jgal-grid');
+  g.innerHTML=jGallery.map(item=>{
+    const cls='jgal-item'+(item.wide?' wide':'');
+    if(item.src){
+      return `<div class="${cls}" onclick="jOpenImg('${item.src}','${item.cap}')">
+        <img class="jgal-img" src="${item.src}" alt="${item.label}" onerror="this.parentNode.innerHTML=jPlaceholder('${item.label}')" />
+        <div class="jgal-ov"><span class="jgal-ov-txt">View</span></div>
+      </div>`;
+    }else{
+      return `<div class="${cls}" onclick="jToast('${item.cap} — visit us in person!')">${jPlaceholder(item.label)}<div class="jgal-ov"><span class="jgal-ov-txt">Coming Soon</span></div></div>`;
+    }
+  }).join('');
+}
+
+function jPlaceholder(label){
+  const icons={
+    'Pool Side View':'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'Candle Light':'<path d="M12 2c0 0-4 4-4 8a4 4 0 0 0 8 0c0-4-4-8-4-8z"/><line x1="12" y1="18" x2="12" y2="22"/>',
+    default:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
+  };
+  const icon=icons[label]||icons.default;
+  return `<div class="jgal-placeholder"><svg viewBox="0 0 24 24">${icon}</svg><span class="jgal-placeholder-lbl">${label}</span></div>`;
+}
+
+function jOpenImg(src,cap){
+  document.getElementById('jlb-img').src=src;
+  document.getElementById('jlb-cap').textContent=cap;
+  document.getElementById('jlb').style.display='flex';
+}
+
+function jMenuSwitch(el,cat){
+  document.querySelectorAll('.jmtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const g=document.getElementById('jmenu-grid');
+  g.innerHTML=jMenus[cat].map(i=>`<div class="jmitem"><div><div class="jm-name">${i.n}</div><div class="jm-desc">${i.d}</div></div><div class="jm-price">${i.p}</div></div>`).join('');
+}
+
+function jPage(id){
+  document.querySelectorAll('.jpage').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.jnav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('jpage-'+id).classList.add('active');
+  const n=document.getElementById('jnav-'+id);
+  if(n)n.classList.add('active');
+  document.getElementById('jsite').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function jToast(msg){
+  const t=document.getElementById('jtoast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function jSubmit(){
+  const vals=['r-name','r-phone','r-date','r-time','r-guests'];
+  if(vals.some(id=>!document.getElementById(id).value.trim())){jToast('Please fill all required fields');return;}
+  jToast('Reservation confirmed! We will call you shortly to confirm.');
+  ['r-name','r-phone','r-date','r-time','r-guests','r-occasion','r-notes'].forEach(id=>{document.getElementById(id).value='';});
+}
+
+function jWA(){
+  window.open('https://wa.me/919788528000?text=Hi%20Jannal%20Restaurant%2C%20I%20would%20like%20to%20make%20a%20reservation.%20Please%20confirm%20availability.','_blank');
+}
+
+jMenuSwitch(document.querySelector('.jmtab'),'breakfast');
+jBuildGallery();
+</script>
